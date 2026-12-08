@@ -1,0 +1,29 @@
+name: 自动检查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拿代码
+        uses: actions/checkout@v4
+
+      - name: 装 Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: 装依赖
+        run: npm ci
+
+      - name: 跑测试
+        run: npm test
