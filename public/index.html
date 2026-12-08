@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b221e">
+  <title>慢慢练 · 松风堂</title>
+  <link rel="icon" href="/mountains.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="experience">
+  <header class="bar">
+    <div class="identity"><span class="seal" aria-hidden="true">慢</span><span>慢慢练<small>SONGFENG STUDIO</small></span></div>
+    <div class="sound"><label for="soundscape">馆内声音</label><select id="soundscape"><option value="off">静音</option><option value="pine">松间风</option><option value="rain">雨落瓦檐</option><option value="chime">远山钟声</option></select></div>
+  </header>
+  <main id="studio">
+    <canvas id="world" tabindex="0" aria-label="松风堂三维场景，可用 WASD 或方向键移动"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <section class="entry-card" id="welcome">
+      <p class="kicker">云太极馆 / 01</p>
+      <h1>松风堂<span>。</span></h1>
+      <p>走进堂里，挑一席坐下。<br>每个整点，一起练 10 分钟。</p>
+      <button id="enter" class="gold" type="button">走进场馆 <span aria-hidden="true">→</span></button>
+      <button id="preview-open" class="ghost" type="button" hidden>30 秒试听</button>
+    </section>
+    <section class="scene-panel" aria-labelledby="next-title">
+      <p class="kicker" id="session-label">北京时间 · 每小时一场</p>
+      <h2 id="next-title">本场安排</h2>
+      <div class="panel-meta"><strong id="class-time">整点</strong><span id="occupancy">0 / 100 席</span></div>
+      <p id="course"> A 套 · 周一三五日 / B 套 · 周二四六</p>
+      <p id="schedule-note" role="status">正在连接场馆。</p>
+    </section>
+    <div id="seat-ui" class="seat-ui" hidden>
+      <div><p id="seat-label">走到蒲团旁，或直接点击蒲团</p><small id="controls-hint">WASD / 方向键走动 · E 占座 · 拖动看四周</small></div>
+      <button id="seat-map" class="ghost" type="button">座位图</button>
+      <button id="reserve" class="gold" type="button" disabled>占座 <kbd>E</kbd></button>
+    </div>
+    <div id="seated-ui" class="seat-ui" hidden>
+      <div><p id="seated-label">已经坐下</p><small id="seated-time">整点开练</small></div>
+      <button id="release" class="ghost" type="button">离座</button>
+      <button id="open-lesson" class="gold" type="button">进入跟练画面 →</button>
+    </div>
+    <div class="dpad" id="dpad" aria-label="移动角色" hidden>
+      <button data-key="ArrowUp" aria-label="向前" type="button">↑</button><button data-key="ArrowLeft" aria-label="向左" type="button">←</button><button data-key="ArrowDown" aria-label="向后" type="button">↓</button><button data-key="ArrowRight" aria-label="向右" type="button">→</button>
+    </div>
+    <p class="scene-footer">慢一点也没关系 <span>·</span> 这里不排名，不催打卡</p>
+  </main>
+  <main id="lesson-room" class="lesson-room" hidden>
+    <div class="lesson-top"><div><p class="kicker" id="lesson-kicker">单独跟练画面</p><h1 id="lesson-title" tabindex="-1">本场太极</h1></div><button id="return-seat" class="ghost" type="button">回到坐席</button></div>
+    <div class="screen">
+      <video id="lesson" playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="馆内跟练视频"></video>
+      <div id="video-cover" class="video-cover"><div><p class="kicker" id="lesson-phase">距离开练</p><strong id="clock">00:00</strong><p id="lesson-note">安静坐一会儿，到点一起开始。</p><button id="play" class="gold" type="button" hidden>播放本场跟练　▶</button></div></div>
+    </div>
+    <ol class="chapters" id="chapters" aria-label="视频章节，按顺序播放"></ol>
+    <div class="lesson-bottom"><p id="lesson-progress">从头按顺序跟练，可以暂停，播完才算打卡成功。</p><button id="toggle-play" class="ghost" type="button" hidden>暂停一下</button><button id="leave" class="ghost" type="button">离馆</button></div>
+  </main>
+  <main id="done" class="lesson-room done-page" hidden>
+    <section class="closing">
+      <p class="kicker">今日收功</p><h1 tabindex="-1">把这点松弛带走。</h1>
+      <p id="done-intro">这一场结束了，想练了再来。</p>
+      <div id="moods" hidden><p>练完感觉怎么样？<small>可选，只用于匿名汇总。</small></p>
+        <div><button class="ghost" type="button" data-mood="松一点了">松一点了</button><button class="ghost" type="button" data-mood="差不多">差不多</button><button class="ghost" type="button" data-mood="有点累">有点累</button></div>
+      </div>
+      <p id="stamp-note" role="status"></p><button id="back" class="gold" type="button">返回松风堂 →</button>
+    </section>
+  </main>
+  <dialog id="map" class="map">
+    <div class="map-head"><div><p class="kicker">全馆 100 席</p><h2>选一个坐席</h2></div><form method="dialog"><button class="ghost" aria-label="关闭座位图">关闭</button></form></div>
+    <p>上方是讲台。四个区域可以安排不同教程。</p>
+    <div id="seat-grid" class="seat-grid" aria-label="100 个坐席"></div>
+  </dialog>
+  <dialog id="preview-dialog" class="map" aria-labelledby="preview-title">
+    <div class="map-head"><h2 id="preview-title">30 秒试听</h2><form method="dialog"><button class="ghost" aria-label="关闭试听">关闭</button></form></div>
+    <video id="preview-video" src="/media/preview" controls playsinline preload="none" aria-label="馆外试听"></video>
+  </dialog>
+</body>
+</html>

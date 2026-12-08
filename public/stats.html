@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>试运营统计 · 慢慢练</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/stats.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="/">慢慢练 · 云太极馆</a></div></header>
+  <main class="wrap stats">
+    <h1>试运营统计</h1>
+    <form id="login">
+      <label for="key">馆主口令</label><input id="key" type="password" autocomplete="current-password" required>
+      <button type="submit" class="button primary">查看统计</button>
+    </form>
+    <p id="message" role="status">只显示汇总数据，不展示个人记录。</p>
+    <table id="sessions" hidden>
+      <caption>最近场次（北京时间）</caption>
+      <thead><tr><th scope="col">开练时间</th><th scope="col">进馆</th><th scope="col">到课尾</th><th scope="col">打卡</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+</body>
+</html>
